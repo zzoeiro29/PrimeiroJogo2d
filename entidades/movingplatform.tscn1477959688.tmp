@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ctqo1drgb2qyx"]
+
+[ext_resource type="Texture2D" uid="uid://0j6bcdkgqr0r" path="res://sprites/Seasonal Tilesets/5 - Misc. universal tiles/Blocks (16 x 16).png" id="1_17xf1"]
+[ext_resource type="Script" uid="uid://c1chsym4lmapu" path="res://scripts/movingplatform.gd" id="1_viity"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ruq6b"]
+size = Vector2(32, 16)
+
+[node name="Movingplatform" type="AnimatableBody2D" unique_id=976889324]
+collision_mask = 2
+script = ExtResource("1_viity")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1074079030]
+texture = ExtResource("1_17xf1")
+region_enabled = true
+region_rect = Rect2(96, 64, 32, 16)
+
+[node name="Target" type="Sprite2D" parent="." unique_id=2011466465]
+modulate = Color(1, 1, 1, 0.49411765)
+texture = ExtResource("1_17xf1")
+region_enabled = true
+region_rect = Rect2(96, 64, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1937782405]
+shape = SubResource("RectangleShape2D_ruq6b")
+one_way_collision = true

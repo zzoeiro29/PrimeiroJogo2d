@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://udh86cqsn3ja"]
+
+[ext_resource type="Script" uid="uid://d228exvvnf5ow" path="res://entidades/brokenblock.gd" id="1_fxync"]
+[ext_resource type="Texture2D" uid="uid://0j6bcdkgqr0r" path="res://sprites/Seasonal Tilesets/5 - Misc. universal tiles/Blocks (16 x 16).png" id="1_p3uck"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ruq6b"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxync"]
+atlas = ExtResource("1_p3uck")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt038"]
+atlas = ExtResource("1_p3uck")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho6jh"]
+atlas = ExtResource("1_p3uck")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ruq6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxync")
+}],
+"loop": 1,
+"name": &"broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt038")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho6jh")
+}],
+"loop": 1,
+"name": &"falling",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3egjf"]
+size = Vector2(16, 2)
+
+[node name="brokenblock" type="StaticBody2D" unique_id=1648462679]
+collision_mask = 2
+script = ExtResource("1_fxync")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=782171000]
+shape = SubResource("RectangleShape2D_ruq6b")
+one_way_collision = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=747284465]
+sprite_frames = SubResource("SpriteFrames_ruq6b")
+animation = &"falling"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1816949722]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2117807608]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_3egjf")
+debug_color = Color(0.95193833, 0.19502002, 0.2738827, 0.41960785)
+
+[node name="BrokenTimer" type="Timer" parent="." unique_id=357388373]
+one_shot = true
+
+[node name="ResetTimer" type="Timer" parent="." unique_id=1708579082]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="BrokenTimer" to="." method="_on_broken_timer_timeout"]
+[connection signal="timeout" from="ResetTimer" to="." method="_on_reset_timer_timeout"]
